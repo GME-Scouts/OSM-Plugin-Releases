@@ -99,8 +99,8 @@ There are three widgets. Each is available as a **block** for the WordPress edit
 
 | Widget | What it shows | Shortcode |
 | --- | --- | --- |
-| **OSM upcoming meetings** | The next meetings: date, title, start and end time, and optionally location and notes for parents | `[osm_meetings]` |
-| **OSM upcoming events** | The next events and camps: dates (including multi-day), times, cost and optionally location | `[osm_events]` |
+| **OSM upcoming meetings** | The next meetings: date and title, and optionally times, location and notes for parents | `[osm_meetings]` |
+| **OSM upcoming events** | The next events and camps: dates (including multi-day), cost, and optionally times and location | `[osm_events]` |
 | **OSM calendar** | A month view of meetings and events, with buttons to go up to 12 months back or forward and a Today button. On phones it becomes a list of days that have something on. | `[osm_calendar]` |
 
 ### 5.1 Adding a block
@@ -110,12 +110,12 @@ There are three widgets. Each is available as a **block** for the WordPress edit
 3. In the block settings sidebar, under **Settings**:
    - add a **heading**
    - choose **how many items** to show (lists only)
-   - turn **location**, **notes for parents** or **cost** on or off
+   - turn **times**, **location**, **notes for parents** or **cost** on or off
    - if more than one section is synced, tick the **sections** to show. Leave all unticked to show every section.
    - for the calendar, choose whether to show **meetings, events or both**
 4. Save. The preview in the editor is exactly what visitors will see.
 
-> **Location and notes for parents are off by default.** Anyone visiting your site can see them, so only switch them on if you are happy for that information to be public.
+> **Times, location and notes for parents are off by default.** Anyone visiting your site can see them, and together they say where children will be and when. Put your regular meeting times on a separate page you write yourselves (for example a "Join us" page), and only switch these on if you are happy for that information to be public.
 
 ### 5.2 Using a shortcode
 
@@ -126,10 +126,12 @@ Paste a shortcode into a Shortcode block, a text widget or your page builder. Ev
 | `limit="5"` | meetings, events | `5` | How many items to list (1 to 50) |
 | `heading="..."` | all | none | A heading above the widget |
 | `sections="12345,67890"` | all | all synced | Only these section IDs (shown on Sections & Sync) |
+| `show_times="yes"` | all | `no` | Show start and end times |
 | `show_location="yes"` | all | `no` | Show the location |
 | `show_notes="yes"` | meetings, calendar | `no` | Show notes for parents |
 | `show_cost="no"` | events, calendar | `yes` | Hide event costs |
 | `show="meetings"` | calendar | `both` | `both`, `meetings` or `events` |
+| `wide="no"` | calendar | `yes` | Keep the calendar inside the text column instead of widening to about 1100px |
 | `section_colours="no"` | all | `yes` | Use one accent colour instead of section colours |
 | `accent="#7413dc"` | all | theme | Accent colour (hex) |
 | `background="#ffffff"` | all | theme | Background colour (hex) |
@@ -154,6 +156,7 @@ Examples:
 ## 7. Privacy and what is stored
 
 - **Copied:** meeting titles, dates, times, location and notes for parents; event names, dates, times, location and cost.
+- **Hidden by default:** times, location and notes for parents are stored but never shown on the site unless you switch them on for a widget. This is a safeguarding choice: public pages should not say where children will be and when.
 - **Never copied:** leader notes, attendance and any member details. They can never appear on your site.
 - **Read only:** the plugin only asks OSM for read access to Programme and Events.
 - **No visitor traffic to OSM:** widgets read the copy stored on your site. Pages stay fast, visitors never cause requests to OSM, and the last good data keeps showing if OSM is down.
