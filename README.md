@@ -7,13 +7,13 @@ This repository holds the **released versions** of the plugin and its **user gui
 ## What it does
 
 - **Upcoming meetings:** the next meetings from your programme.
-- **Upcoming events:** events and camps, with dates, times and cost.
+- **Upcoming events:** events and camps, with dates and cost.
 - **Calendar:** a month view of meetings and events that also works on phones.
 
 Each one is a WordPress block, or a shortcode (`[osm_meetings]`, `[osm_events]`, `[osm_calendar]`) for themes and page builders that don't use blocks.
 
 - **Read only:** it can never change anything in OSM.
-- **Private by design:** it only copies parent-facing details. Leader notes, attendance and member details are never copied.
+- **Private by design:** it only copies parent-facing details. Leader notes, attendance and member details are never copied, and times, locations and notes for parents stay off the public site unless you switch them on.
 - **Fast:** data is synced on a schedule and stored on your site, so visitors never cause requests to OSM.
 
 ## Download and install
