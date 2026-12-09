@@ -49,7 +49,7 @@ A new **OSM** menu appears in the admin sidebar. It has three pages:
 
 Each website needs its **own OSM application**, with its own Client ID and Client Secret. Don't reuse an application made for another site.
 
-1. In WordPress, open **OSM › Connection** and copy the **Redirect URL** shown there. It must start with `https://`.
+1. In WordPress, open **OSM › Connection** and copy the **Redirect URL** shown there. It must start with `https://`. If the site is not using HTTPS yet, the Connection page also shows a yellow warning: switch the site to HTTPS first (your host can set up the certificate), then reload the page.
 2. In OSM, go to **Settings › My Account Details › Developer Tools** and create an application for this website.
 3. Paste the Redirect URL into the application's **Redirect URL** field exactly as shown.
 4. Copy the application's **Client ID** and **Client Secret**.
@@ -184,6 +184,7 @@ Examples:
 | **"Not connected" or "connect again"** | The OSM login expired or was revoked. Open **Connection** and click **Log in with OSM** again. Your section choices are kept. |
 | **"The client ID changed, so you have been disconnected"** | This is expected after changing keys. Log in again. |
 | **OSM shows an error instead of the login page** | Check that the application's Redirect URL in OSM matches the one on **Connection** exactly, starts with `https://`, and that the Client ID belongs to the application made for this site. |
+| **"This site is not using HTTPS"** warning on Connection | OSM only accepts `https://` Redirect URLs, so logging in would fail. Ask your host to set up HTTPS, make sure the WordPress Address and Site Address under **Settings › General** start with `https://`, then reload **Connection** and copy the new Redirect URL into your OSM application. |
 | **Widgets say "nothing at the moment"** | No sync has run yet, or there are no upcoming items. Check **Sections & Sync**. Editors also see a short yellow note explaining the problem, which visitors never see. |
 | **Rate limit messages** | OSM limits requests per hour. The plugin stays well below the limit, pauses itself when needed and carries on later automatically. |
 | **"OSM has blocked this application"** | All requests stop at once, because continuing can make a block permanent. Contact OSM support. Only once they confirm the block is lifted, clear the flag on the **Connection** page. |
