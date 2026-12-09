@@ -18,7 +18,7 @@ Each one is a WordPress block, or a shortcode (`[osm_meetings]`, `[osm_events]`,
 
 ## Download and install
 
-You need WordPress 6.4 or newer, PHP 7.4 or newer, and an OSM account with Programme and Events permission for your section.
+You need WordPress 6.4 or newer, PHP 7.4 or newer, a site served over HTTPS, and an OSM account with Programme and Events permission for your section. Each website connects to one OSM group, through its own OSM application (the Usage page and user guide show how to create it).
 
 1. Go to the **[latest release](../../releases/latest)** and download `osm-connect-x.y.z.zip`. Don't unzip it.
 2. In WordPress, go to **Plugins › Add New Plugin › Upload Plugin**, choose the zip and click **Install Now**.
