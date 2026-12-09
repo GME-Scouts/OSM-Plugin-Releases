@@ -149,7 +149,7 @@ Examples:
 
 - **Block styles:** under **Styles** in the block sidebar you can change the text, background and link colours, the accent colour, the font size and the spacing.
 - **Colour by section** (on by default) gives each section its official Scouts colour: Squirrels red, Beavers blue, Cubs green, Scouts green, Explorers navy and Network black. In the calendar, meetings are tinted and events are filled in, with a key underneath. In the lists, a custom accent colour overrides the section colours.
-- **Width:** the calendar starts at **Wide width**. Use the alignment button in the block toolbar to change it.
+- **Width:** many themes keep page text in a narrow column, which is too tight for a month view, so the calendar spreads out to about 1100px on large screens ("Wider than the text", on by default). If it sits inside a column, group or sidebar, switch that off in the block settings (or use `wide="no"`). For edge-to-edge, choose **Full width** from the block toolbar's alignment button, if your theme supports it.
 - **Theme CSS:** for deeper styling, a theme can override these CSS variables on `.osm-widget`:
   `--osm-accent`, `--osm-accent-text`, `--osm-event`, `--osm-line`, `--osm-radius`.
 
@@ -167,7 +167,7 @@ Examples:
 
 - **Updating:** download the newer zip from Releases and upload it through **Plugins › Add New Plugin › Upload Plugin**. WordPress offers to replace the current version, and your settings and data are kept.
 - **Deactivating** stops syncing. Your settings and stored data are kept.
-- **Deleting** the plugin from the Plugins screen removes all its settings, tokens and stored OSM data from your site. Nothing in OSM is affected.
+- **Deleting** the plugin from the Plugins screen removes all its settings, tokens and stored OSM data from your site (from every site, on a multisite network). Nothing in OSM is affected.
 
 ## 9. Troubleshooting
 
@@ -181,6 +181,8 @@ Examples:
 | **"OSM has blocked this application"** | All requests stop at once, because continuing can make a block permanent. Contact OSM support. Only once they confirm the block is lifted, clear the flag on the **Connection** page. |
 | **Sync fails** | The existing data is kept and the plugin retries automatically after 15 minutes, 30 minutes, 1 hour and 3 hours. A warning appears across the admin area if it keeps failing. |
 | **Scheduled syncs never run** | WordPress runs scheduled tasks when someone visits the site, so a quiet or local site may be delayed. **Sync now** always works. If `DISABLE_WP_CRON` is set, make sure a real server cron calls `wp-cron.php`. |
+| **"The saved OSM secret or login can no longer be decrypted"** | The site was moved or copied, or its security keys (salts) or `OSM_CONNECT_ENCRYPTION_KEY` changed. Re-enter the client secret on **Connection**, save, and log in with OSM again. Your section choices are kept. |
+| **"OSM Connect needs PHP ... / WordPress ..."** | The plugin stays switched off on servers it can't run on, rather than breaking the site. Ask your host to upgrade PHP, or update WordPress. |
 | **Changes in OSM aren't showing** | Changes appear after the next sync. Press **Sync now** to update straight away. |
 
 ## 10. Credits and licence
