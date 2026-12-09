@@ -25,7 +25,7 @@ Developed by **James Cockfield**, Digital Services Team, **Greater Manchester Ea
 
 ## 1. What you need
 
-- A WordPress site running **WordPress 6.4 or newer** and **PHP 7.4 or newer**.
+- A WordPress site running **WordPress 6.4 or newer** and **PHP 7.4 or newer**, served over **HTTPS** (OSM only accepts `https://` redirect URLs).
 - An **administrator** login for that site.
 - An **OSM account** with **Programme** and **Events** permission for each section you want to show. OSM hides any section where your account is missing one of these.
 
@@ -47,8 +47,10 @@ A new **OSM** menu appears in the admin sidebar. It has three pages:
 
 ### 3.1 Create an application in OSM
 
-1. In WordPress, open **OSM › Connection** and copy the **Redirect URL** shown there.
-2. In OSM, go to **Settings › My Account Details › Developer Tools** and create an application. You can also open an existing one.
+Each website needs its **own OSM application**, with its own Client ID and Client Secret. Don't reuse an application made for another site.
+
+1. In WordPress, open **OSM › Connection** and copy the **Redirect URL** shown there. It must start with `https://`.
+2. In OSM, go to **Settings › My Account Details › Developer Tools** and create an application for this website.
 3. Paste the Redirect URL into the application's **Redirect URL** field exactly as shown.
 4. Copy the application's **Client ID** and **Client Secret**.
 
@@ -79,17 +81,17 @@ The Connection page then shows the OSM user, the token status, the granted permi
 
 Open **OSM › Sections & Sync**.
 
-1. **Choose one group**, then tick the sections whose programme and events should appear on the site. Only one group can be synced at a time.
+1. **Choose one group**, then tick the sections whose programme and events should appear on the site. Each site syncs one OSM group.
 2. **Update from OSM** sets how often the site fetches new data: once a day (the default), once a week or once a month.
 3. **Also copy the past 12 months** (optional) lets visitors browse back through the calendar to see what the section has done. It uses a few more OSM requests per sync.
 4. Click **Save sections**. Newly ticked sections are synced straight away.
 
-Each sync fetches the **current and next term's** meetings and events for every chosen section.
+Each sync fetches the meetings and events of the **current and upcoming terms** for every chosen section.
 
 Below the section list you'll find:
 
 - **Sync status:** the last sync, the last successful sync, the next scheduled sync, OSM requests used, and counts per section. Press **Sync now** at any time to update straight away.
-- **Preview of synced data:** the next meetings, the next events and, if turned on, recent past events. This is exactly the data the widgets will show.
+- **Preview of synced data:** the next meetings, the next events and, if turned on, recent past events. This is the copy stored on your site that the widgets read. It includes times and locations, which the widgets only show if you switch them on.
 
 Unticking a section, or switching group, deletes that section's stored copy from your site. Nothing is changed in OSM.
 
@@ -100,8 +102,10 @@ There are three widgets. Each is available as a **block** for the WordPress edit
 | Widget | What it shows | Shortcode |
 | --- | --- | --- |
 | **OSM upcoming meetings** | The next meetings: date and title, and optionally times, location and notes for parents | `[osm_meetings]` |
-| **OSM upcoming events** | The next events and camps: dates (including multi-day), cost, and optionally times and location | `[osm_events]` |
-| **OSM calendar** | A month view of meetings and events, with buttons to go up to 12 months back or forward and a Today button. On phones it becomes a list of days that have something on. | `[osm_calendar]` |
+| **OSM upcoming events** | The next events and camps: dates (including multi-day) and cost, and optionally times and location | `[osm_events]` |
+| **OSM calendar** | A month view of meetings and events, with buttons to go up to 12 months back or forward and a Today button. Hover over or tap an item to see its date, section and event cost. On phones it becomes a list of days that have something on. | `[osm_calendar]` |
+
+When a list widget shows more than one section, each item also shows its section name.
 
 ### 5.1 Adding a block
 
@@ -109,11 +113,12 @@ There are three widgets. Each is available as a **block** for the WordPress edit
 2. Click **+**, search for **OSM** and pick a block.
 3. In the block settings sidebar, under **Settings**:
    - add a **heading**
-   - choose **how many items** to show (lists only)
+   - choose **how many items** to show (lists only, up to 20; a shortcode allows up to 50)
    - turn **times**, **location**, **notes for parents** or **cost** on or off
    - if more than one section is synced, tick the **sections** to show. Leave all unticked to show every section.
-   - for the calendar, choose whether to show **meetings, events or both**
-4. Save. The preview in the editor is exactly what visitors will see.
+   - for the calendar, choose whether to show **meetings, events or both**, and whether it is **wider than the text**
+4. Optionally open the **Accent colour** panel, below Settings, to pick the colour of the date badges and highlights.
+5. Save. The preview in the editor is exactly what visitors will see.
 
 > **Times, location and notes for parents are off by default.** Anyone visiting your site can see them, and together they say where children will be and when. Put your regular meeting times on a separate page you write yourselves (for example a "Join us" page), and only switch these on if you are happy for that information to be public.
 
@@ -147,7 +152,8 @@ Examples:
 
 ## 6. Styling the widgets
 
-- **Block styles:** under **Styles** in the block sidebar you can change the text, background and link colours, the accent colour, the font size and the spacing.
+- **Block styles:** under **Styles** in the block sidebar you can change the text, background and link colours, the font size and the spacing.
+- **Accent colour:** the **Accent colour** panel in the block's Settings tab (or `accent="#..."` in a shortcode) sets the colour of the date badges, today's date and highlights. Text on it switches between black and white automatically so it stays readable.
 - **Colour by section** (on by default) gives each section its official Scouts colour: Squirrels red, Beavers blue, Cubs green, Scouts green, Explorers navy and Network black. In the calendar, meetings are tinted and events are filled in, with a key underneath. In the lists, a custom accent colour overrides the section colours.
 - **Width:** many themes keep page text in a narrow column, which is too tight for a month view, so the calendar spreads out to about 1100px on large screens ("Wider than the text", on by default). If it sits inside a column, group or sidebar, switch that off in the block settings (or use `wide="no"`). For edge-to-edge, choose **Full width** from the block toolbar's alignment button, if your theme supports it.
 - **Theme CSS:** for deeper styling, a theme can override these CSS variables on `.osm-widget`:
@@ -158,6 +164,7 @@ Examples:
 - **Copied:** meeting titles, dates, times, location and notes for parents; event names, dates, times, location and cost.
 - **Hidden by default:** times, location and notes for parents are stored but never shown on the site unless you switch them on for a widget. This is a safeguarding choice: public pages should not say where children will be and when.
 - **Never copied:** leader notes, attendance and any member details. They can never appear on your site.
+- **Your OSM login details:** the name and email of the OSM user who connected are stored encrypted and shown only to administrators on the Connection page.
 - **Read only:** the plugin only asks OSM for read access to Programme and Events.
 - **No visitor traffic to OSM:** widgets read the copy stored on your site. Pages stay fast, visitors never cause requests to OSM, and the last good data keeps showing if OSM is down.
 - **Admin only:** only administrators can see the Connection and Sections & Sync pages. People who can edit the site design can also read the Usage page.
@@ -176,6 +183,7 @@ Examples:
 | **A section I expected is missing** | OSM only lists sections where your account has both Programme and Events permission. Ask your group to grant it, then press **Refresh list** on Sections & Sync. |
 | **"Not connected" or "connect again"** | The OSM login expired or was revoked. Open **Connection** and click **Log in with OSM** again. Your section choices are kept. |
 | **"The client ID changed, so you have been disconnected"** | This is expected after changing keys. Log in again. |
+| **OSM shows an error instead of the login page** | Check that the application's Redirect URL in OSM matches the one on **Connection** exactly, starts with `https://`, and that the Client ID belongs to the application made for this site. |
 | **Widgets say "nothing at the moment"** | No sync has run yet, or there are no upcoming items. Check **Sections & Sync**. Editors also see a short yellow note explaining the problem, which visitors never see. |
 | **Rate limit messages** | OSM limits requests per hour. The plugin stays well below the limit, pauses itself when needed and carries on later automatically. |
 | **"OSM has blocked this application"** | All requests stop at once, because continuing can make a block permanent. Contact OSM support. Only once they confirm the block is lifted, clear the flag on the **Connection** page. |
